@@ -144,22 +144,19 @@
   /* ---------- tela principal: frase grande + símbolo girando ao fundo ---------- */
   .principal{position:relative;overflow:clip;background:var(--preto);color:#C9C9D6;min-height:calc(100vh - 72px);min-height:calc(100svh - 72px);display:flex;align-items:center;padding-block:clamp(40px,6vh,72px);--gl:rgba(255,255,255,.06);--gm:radial-gradient(90% 85% at 70% 45%,#000 10%,transparent 75%)}
   .principal > .wrap{position:relative;z-index:1;width:100%;transform:translate3d(0,calc(var(--t,0)*-70px),0);opacity:calc(1 - var(--t,0)*1.3)}
-  .frasao{font-size:clamp(42px,min(9.4vw,15.5vh),150px);line-height:.98;letter-spacing:-.045em;color:var(--branco);max-width:none}
+  .frasao{font-size:clamp(42px,min(9.4vw,17.5vh),150px);line-height:.98;letter-spacing:-.045em;color:var(--branco);max-width:none}
   .frasao .ln{display:block}
   .frasao .w{display:inline-block}
   .js .frasao .w{animation:palavra 1s var(--ease) calc(.15s + var(--i)*.1s) both}
-  .frasao .tech{font-weight:700;color:var(--branco);margin-left:.16em}
-  /* o "t" é um T da logo: a haste desce e a cauda passa por baixo de "ech", como na marca */
-  .tt{position:relative;display:inline-flex;margin-right:.03em}
-  .t-logo{display:block;width:.42em;height:.68em;overflow:visible}
-  .t-logo path{fill:none;stroke:currentColor;stroke-width:13}
-  .cauda{position:absolute;box-sizing:border-box;left:.145em;top:calc(100% - 1px);width:calc(var(--cw,2.4)*1em);height:.4em;border:.13em solid currentColor;border-top:0;border-radius:0 0 .36em .36em}
-  .js .cauda{animation:risca 1s var(--ease) 1.25s both}
-  /* o segundo T vem do fim da palavra, de ponta-cabeça, e passa por cima: os dois se entrelaçam como na logo */
-  .t2{color:var(--roxo);margin:0 0 0 .34em}
-  .t2 .cauda{left:auto;right:.145em;top:auto;bottom:calc(100% - 1px);border:.13em solid currentColor;border-bottom:0;border-radius:.36em .36em 0 0}
-  .js .t2 .cauda{animation:risca2 1s var(--ease) 1.45s both}
-  .frasao .ln:last-child{margin-top:.5em;padding-bottom:.3em}
+  .frasao .tech{position:relative;font-weight:700;color:var(--branco)}
+  /* o "t" é a logo; de tempos em tempos a palavra sofre um glitch: fatias deslocadas em roxo */
+  .t-logo{display:inline-block;height:.74em;width:auto;margin-right:.05em;overflow:visible}
+  .t-logo path{fill:none;stroke-width:16}
+  .js .frasao .tech{animation:palavra 1s var(--ease) .65s both,treme 3.4s steps(1) 1.8s infinite}
+  .gl{position:absolute;left:0;top:0;width:100%;height:100%;white-space:nowrap;pointer-events:none;opacity:0}
+  .gl path{stroke:currentColor}
+  .g1{color:var(--roxo);animation:glitch1 3.4s steps(1) 1.8s infinite}
+  .g2{color:var(--roxo-claro);animation:glitch2 3.4s steps(1) 1.8s infinite}
   .cursor{display:inline-block;width:.46em;height:.74em;margin-left:.26em;background:var(--roxo);box-shadow:0 0 30px rgba(145,70,255,.8);animation:pisca 1s steps(1) infinite}
   .principal-base{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 48px;margin-top:clamp(28px,5vh,56px);padding-top:clamp(20px,3vh,32px);border-top:1px solid #2A2A36}
   .js .principal-base{animation:sobe .9s var(--ease) 1s both}
@@ -315,8 +312,9 @@
   @keyframes corre{from{stroke-dashoffset:148}to{stroke-dashoffset:0}}
   @keyframes varre{0%{left:0;opacity:1}80%{opacity:1}100%{left:100%;opacity:0}}
   @keyframes pisca{0%,49%{opacity:1}50%,100%{opacity:0}}
-  @keyframes risca2{from{clip-path:inset(-1px 0 0 100%)}to{clip-path:inset(-1px 0 0 0)}}
-  @keyframes risca{from{clip-path:inset(0 100% -1px 0)}to{clip-path:inset(0 0 -1px 0)}}
+  @keyframes treme{0%,85%,100%{transform:none}86%{transform:translate(.02em,0) skewX(-7deg)}89%{transform:translate(-.025em,0) skewX(5deg)}92%{transform:translate(.01em,-.01em)}95%{transform:translate(-.01em,0) skewX(-3deg)}97%{transform:none}}
+  @keyframes glitch1{0%,85%,100%{opacity:0}86%{opacity:1;transform:translate(-.06em,0);clip-path:inset(6% 0 64% 0)}89%{opacity:1;transform:translate(.05em,0);clip-path:inset(56% 0 14% 0)}92%{opacity:1;transform:translate(-.04em,.01em);clip-path:inset(30% 0 42% 0)}95%{opacity:1;transform:translate(.07em,0);clip-path:inset(74% 0 4% 0)}97%{opacity:0}}
+  @keyframes glitch2{0%,85%,100%{opacity:0}86%{opacity:.9;transform:translate(.06em,0);clip-path:inset(48% 0 22% 0)}89%{opacity:.9;transform:translate(-.05em,0);clip-path:inset(10% 0 66% 0)}92%{opacity:.9;transform:translate(.04em,-.01em);clip-path:inset(66% 0 8% 0)}95%{opacity:.9;transform:translate(-.07em,0);clip-path:inset(22% 0 52% 0)}97%{opacity:0}}
   @keyframes palavra{from{opacity:0;transform:translateY(.45em) rotate(3deg)}to{opacity:1;transform:none}}
   @keyframes acende{from{text-shadow:0 0 0 rgba(145,70,255,0)}to{text-shadow:0 0 60px rgba(145,70,255,.95)}}
   @keyframes giro{0%,28%{transform:rotate(0)}50%,78%{transform:rotate(180deg)}100%{transform:rotate(360deg)}}
@@ -361,7 +359,7 @@
       <h1 class="frasao" aria-label="Seu problema resolvido de forma tech">
         <span class="ln" aria-hidden="true"><b><span class="w" style="--i:0">Seu</span> <span class="w" style="--i:1">problema</span></b></span>
         <span class="ln" aria-hidden="true"><span class="w" style="--i:2">resolvido</span> <span class="w" style="--i:3">de</span></span>
-        <span class="ln" aria-hidden="true"><span class="w" style="--i:4">forma</span> <span class="w tech"><span class="tt"><svg class="t-logo" viewBox="0 0 42 68"><path d="M0 6.500 H42 M21 6.500 V68"/></svg><i class="cauda"></i></span><span id="tech">ech</span><span class="tt t2"><svg class="t-logo" viewBox="0 0 42 68"><path d="M0 61.500 H42 M21 61.500 V0"/></svg><i class="cauda"></i></span></span></span>
+        <span class="ln" aria-hidden="true"><span class="w" style="--i:4">forma</span> <span class="w tech" id="tech"><svg class="t-logo" viewBox="12 14 120 92"><path d="M12 30 H48 M30 30 V70 A28 28 0 0 0 86 70 V50" stroke="#fff"/><path d="M132 90 H96 M114 90 V50 A28 28 0 0 0 58 50 V70" stroke="#9146FF"/></svg>ech</span></span>
       </h1>
       <div class="principal-base">
         <p>Automação, sistemas e IA aplicados ao que trava o dia a dia da sua empresa.</p>
@@ -710,15 +708,11 @@
   var principal=document.getElementById('principal');
   pista(function(){return lim(window.scrollY/principal.offsetHeight)},
         function(v){principal.style.setProperty('--t',v.toFixed(4))});
-  var tt=principal.querySelector('.tt'),t2=principal.querySelector('.t2');
-  function cauda(){
-    var fs=parseFloat(getComputedStyle(tt).fontSize),a=tt.getBoundingClientRect(),b=t2.getBoundingClientRect();
-    tt.style.setProperty('--cw',((b.left-a.left)/fs-.245).toFixed(3));
-    t2.style.setProperty('--cw',((b.right-a.left)/fs-.045).toFixed(3));
-  }
-  cauda();
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(cauda);
-  window.addEventListener('load',cauda);
+  // glitch: duas cópias coloridas da palavra, que aparecem em fatias
+  (function(){
+    var t=document.getElementById('tech'),base=t.innerHTML;
+    ['g1','g2'].forEach(function(c){var g=document.createElement('span');g.className='gl '+c;g.innerHTML=base;t.appendChild(g)});
+  })();
   // processo: linha que avança
   pista(function(){var r=passos.getBoundingClientRect(),vh=window.innerHeight;return lim((vh*.9-r.top)/Math.max(vh*.42,r.height*.9))},
         function(v){passos.style.setProperty('--p',v.toFixed(4))});
