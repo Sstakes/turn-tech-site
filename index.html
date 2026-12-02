@@ -149,6 +149,9 @@
   .frasao .w{display:inline-block}
   .js .frasao .w{animation:palavra 1s var(--ease) calc(.15s + var(--i)*.1s) both}
   .frasao .tech{font-weight:700;color:var(--roxo-claro)}
+  .t-logo{display:inline-block;height:.74em;width:auto;margin-right:.05em;overflow:visible;transition:transform .7s var(--ease)}
+  .t-logo path{fill:none;stroke-width:16}
+  .frasao:hover .t-logo{transform:rotate(180deg)}
   .js .frasao .tech{animation:palavra 1s var(--ease) .65s both,acende 1.6s ease 1.1s both}
   .cursor{display:inline-block;width:.46em;height:.74em;margin-left:.1em;background:var(--roxo);box-shadow:0 0 30px rgba(145,70,255,.8);animation:pisca 1s steps(1) infinite}
   .principal-base{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 48px;margin-top:clamp(28px,5vh,56px);padding-top:clamp(20px,3vh,32px);border-top:1px solid #2A2A36}
@@ -331,7 +334,7 @@
       <h1 class="frasao" aria-label="Seu problema resolvido de forma tech">
         <span class="ln" aria-hidden="true"><b><span class="w" style="--i:0">Seu</span> <span class="w" style="--i:1">problema</span></b></span>
         <span class="ln" aria-hidden="true"><span class="w" style="--i:2">resolvido</span> <span class="w" style="--i:3">de</span></span>
-        <span class="ln" aria-hidden="true"><span class="w" style="--i:4">forma</span> <span class="w tech"><span id="tech">tech</span><i class="cursor"></i></span></span>
+        <span class="ln" aria-hidden="true"><span class="w" style="--i:4">forma</span> <span class="w tech"><svg class="t-logo" viewBox="12 14 120 92"><path d="M12 30 H48 M30 30 V70 A28 28 0 0 0 86 70 V50" stroke="#fff"/><path d="M132 90 H96 M114 90 V50 A28 28 0 0 0 58 50 V70" stroke="#9146FF"/></svg><span id="tech">ech</span><i class="cursor"></i></span></span>
       </h1>
       <div class="principal-base">
         <p>Automação, sistemas e IA aplicados ao que trava o dia a dia da sua empresa.</p>
