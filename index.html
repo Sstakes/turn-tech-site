@@ -239,13 +239,17 @@
   /* time */
   .time{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-top:clamp(40px,5vw,64px)}
   .time li{display:flex;flex-direction:column;align-items:flex-start;background:var(--branco);border:1.5px solid var(--linha);border-radius:24px;padding:clamp(22px,2.4vw,32px);transition:opacity .9s var(--ease),translate .9s var(--ease),border-color .35s var(--ease),box-shadow .35s var(--ease),transform .35s var(--ease)}
-  .inicial{width:64px;height:64px;border-radius:18px;background:var(--preto);color:var(--branco);display:grid;place-items:center;font:700 28px/1 var(--display);margin-bottom:22px;transition:background .35s var(--ease),transform .5s var(--ease)}
+  .avatar{width:92px;height:92px;border-radius:26px;background:var(--preto);margin-bottom:22px;fill:none;stroke:var(--branco);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:background .35s var(--ease),transform .5s var(--ease)}
+  .avatar .ac{stroke:var(--roxo-claro);transition:stroke .35s var(--ease),fill .35s var(--ease)}
+  .avatar .cheio{fill:var(--roxo-claro)}
   .time h3{font-size:clamp(24px,2.4vw,30px)}
   .time p{margin:6px 0 24px;flex:1}
   .time .btn{font-size:16px;padding:14px 20px}
   @media (hover:hover){
     .time li:hover{border-color:var(--roxo);transform:translateY(-6px);box-shadow:0 24px 40px -24px rgba(145,70,255,.6)}
-    .time li:hover .inicial{background:var(--roxo);transform:rotate(-8deg)}
+    .time li:hover .avatar{background:var(--roxo);transform:rotate(-5deg) scale(1.05)}
+    .time li:hover .avatar .ac{stroke:var(--preto)}
+    .time li:hover .avatar .cheio{fill:var(--preto)}
   }
   @media (max-width:860px){.time{grid-template-columns:1fr}}
 
@@ -491,19 +495,19 @@
       <p class="lead rev">Você fala direto com quem cuida do seu projeto.</p>
       <ul class="time">
         <li class="rev" style="--i:0">
-          <span class="inicial" aria-hidden="true">L</span>
+          <svg class="avatar" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="25" r="10"/><path d="M12 60c0-11 9-18 20-18s20 7 20 18"/><path d="M19 26v-2a13 13 0 0 1 26 0v2"/><rect class="ac cheio" x="16" y="24" width="6" height="10" rx="2.500"/><rect class="ac cheio" x="42" y="24" width="6" height="10" rx="2.500"/><path class="ac" d="M28 49l-4 4 4 4M36 49l4 4-4 4"/></svg>
           <h3>Lucas</h3>
           <p>Sócio desenvolvedor</p>
           <a class="btn btn-preto" href="https://wa.me/553199136003?text=Ol%C3%A1%2C%20Turn%20Tech%21%20Quero%20falar%20com%20Lucas." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#zap"/></svg>Falar com Lucas</a>
         </li>
         <li class="rev" style="--i:1">
-          <span class="inicial" aria-hidden="true">A</span>
+          <svg class="avatar" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="25" r="10"/><path d="M12 60c0-11 9-18 20-18s20 7 20 18"/><path d="M25 43l7 6 7-6"/><path class="ac cheio" d="M32 49l-3 7 3 4 3-4-3-7Z"/><rect class="ac" x="44" y="5" width="15" height="16" rx="3"/><path class="ac" d="M48 11h7M48 15.500h5"/></svg>
           <h3>Alexandre</h3>
           <p>Sócio gerente administrativo</p>
           <a class="btn btn-preto" href="https://wa.me/553199136003?text=Ol%C3%A1%2C%20Turn%20Tech%21%20Quero%20falar%20com%20Alexandre." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#zap"/></svg>Falar com Alexandre</a>
         </li>
         <li class="rev" style="--i:2">
-          <span class="inicial" aria-hidden="true">R</span>
+          <svg class="avatar" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="25" r="10"/><path d="M12 60c0-11 9-18 20-18s20 7 20 18"/><path d="M19 26v-2a13 13 0 0 1 26 0v2"/><rect class="ac cheio" x="42" y="24" width="6" height="10" rx="2.500"/><path class="ac" d="M45 34v1a6 6 0 0 1-6 6h-4"/><path d="M26 44l6 9 6-9"/><path class="ac cheio" d="M46 4h13v10h-6l-4 4v-4h-3Z"/></svg>
           <h3>Ramos</h3>
           <p>Representante de vendas e negociações</p>
           <a class="btn btn-preto" href="https://wa.me/553199136003?text=Ol%C3%A1%2C%20Turn%20Tech%21%20Quero%20falar%20com%20Ramos." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#zap"/></svg>Falar com Ramos</a>
