@@ -149,11 +149,13 @@
   .frasao .w{display:inline-block}
   .js .frasao .w{animation:palavra 1s var(--ease) calc(.15s + var(--i)*.1s) both}
   .frasao .tech{font-weight:700;color:var(--roxo-claro)}
-  .t-logo{display:inline-block;height:.74em;width:auto;margin-right:.05em;overflow:visible;transition:transform .7s var(--ease)}
-  .t-logo path{fill:none;stroke-width:16}
-  .frasao:hover .t-logo{transform:rotate(180deg)}
-  .js .frasao .tech{animation:palavra 1s var(--ease) .65s both,acende 1.6s ease 1.1s both}
-  .cursor{display:inline-block;width:.46em;height:.74em;margin-left:.1em;background:var(--roxo);box-shadow:0 0 30px rgba(145,70,255,.8);animation:pisca 1s steps(1) infinite}
+  /* o "t" é um T da logo: a haste desce e a cauda passa por baixo de "ech", como na marca */
+  .tt{position:relative;display:inline-flex;margin-right:.03em}
+  .t-logo{display:block;width:.42em;height:.68em;overflow:visible}
+  .t-logo path{fill:none;stroke:currentColor;stroke-width:13}
+  .cauda{position:absolute;box-sizing:border-box;left:.145em;top:calc(100% - 1px);width:calc(var(--cw,2.4)*1em);height:.27em;border:.13em solid currentColor;border-top:0;border-radius:0 0 .27em .27em}
+  .js .cauda{animation:risca 1s var(--ease) 1.25s both}
+  .cursor{display:inline-block;width:.46em;height:.74em;margin-left:.26em;background:var(--roxo);box-shadow:0 0 30px rgba(145,70,255,.8);animation:pisca 1s steps(1) infinite}
   .principal-base{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 48px;margin-top:clamp(28px,5vh,56px);padding-top:clamp(20px,3vh,32px);border-top:1px solid #2A2A36}
   .js .principal-base{animation:sobe .9s var(--ease) 1s both}
   .principal-base p{font-size:clamp(18px,1.6vw,21px);max-width:40ch}
@@ -308,6 +310,7 @@
   @keyframes corre{from{stroke-dashoffset:148}to{stroke-dashoffset:0}}
   @keyframes varre{0%{left:0;opacity:1}80%{opacity:1}100%{left:100%;opacity:0}}
   @keyframes pisca{0%,49%{opacity:1}50%,100%{opacity:0}}
+  @keyframes risca{from{clip-path:inset(0 100% -1px 0)}to{clip-path:inset(0 0 -1px 0)}}
   @keyframes palavra{from{opacity:0;transform:translateY(.45em) rotate(3deg)}to{opacity:1;transform:none}}
   @keyframes acende{from{text-shadow:0 0 0 rgba(145,70,255,0)}to{text-shadow:0 0 60px rgba(145,70,255,.95)}}
   @keyframes giro{0%,28%{transform:rotate(0)}50%,78%{transform:rotate(180deg)}100%{transform:rotate(360deg)}}
@@ -352,7 +355,7 @@
       <h1 class="frasao" aria-label="Seu problema resolvido de forma tech">
         <span class="ln" aria-hidden="true"><b><span class="w" style="--i:0">Seu</span> <span class="w" style="--i:1">problema</span></b></span>
         <span class="ln" aria-hidden="true"><span class="w" style="--i:2">resolvido</span> <span class="w" style="--i:3">de</span></span>
-        <span class="ln" aria-hidden="true"><span class="w" style="--i:4">forma</span> <span class="w tech"><svg class="t-logo" viewBox="12 22 82 84"><path d="M12 30 H48 M30 30 V70 A28 28 0 0 0 86 70 V50" stroke="currentColor"/></svg><span id="tech">ech</span><i class="cursor"></i></span></span>
+        <span class="ln" aria-hidden="true"><span class="w" style="--i:4">forma</span> <span class="w tech"><span class="tt"><svg class="t-logo" viewBox="0 0 42 68"><path d="M0 6.500 H42 M21 6.500 V68"/></svg><i class="cauda"></i></span><span id="tech">ech</span><i class="cursor"></i></span></span>
       </h1>
       <div class="principal-base">
         <p>Automação, sistemas e IA aplicados ao que trava o dia a dia da sua empresa.</p>
@@ -701,7 +704,16 @@
   var principal=document.getElementById('principal');
   pista(function(){return lim(window.scrollY/principal.offsetHeight)},
         function(v){principal.style.setProperty('--t',v.toFixed(4))});
-  setTimeout(function(){embaralhar(document.getElementById('tech'))},950);
+  var ech=document.getElementById('tech'),tt=principal.querySelector('.tt');
+  function cauda(){
+    var fs=parseFloat(getComputedStyle(tt).fontSize);
+    tt.style.setProperty('--cw',((ech.getBoundingClientRect().right-tt.getBoundingClientRect().left)/fs+.045).toFixed(3));
+  }
+  cauda();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(cauda);
+  window.addEventListener('load',cauda);
+  setTimeout(function(){embaralhar(ech)},950);
+  setTimeout(cauda,1900);
   // processo: linha que avança
   pista(function(){var r=passos.getBoundingClientRect(),vh=window.innerHeight;return lim((vh*.9-r.top)/Math.max(vh*.42,r.height*.9))},
         function(v){passos.style.setProperty('--p',v.toFixed(4))});
