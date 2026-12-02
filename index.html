@@ -152,11 +152,11 @@
   /* o "t" é a logo; de tempos em tempos a palavra sofre um glitch: fatias deslocadas em roxo */
   .t-logo{display:inline-block;height:.74em;width:auto;margin-right:.05em;overflow:visible}
   .t-logo path{fill:none;stroke-width:16}
-  .js .frasao .tech{animation:palavra 1s var(--ease) .65s both,treme 3.4s steps(1) 1.8s infinite}
+  .js .frasao .tech{animation:palavra 1s var(--ease) .65s both,treme 5.5s steps(1) 2s infinite}
   .gl{position:absolute;left:0;top:0;width:100%;height:100%;white-space:nowrap;pointer-events:none;opacity:0}
   .gl path{stroke:currentColor}
-  .g1{color:var(--roxo);animation:glitch1 3.4s steps(1) 1.8s infinite}
-  .g2{color:var(--roxo-claro);animation:glitch2 3.4s steps(1) 1.8s infinite}
+  .g1{color:var(--roxo);animation:glitch1 5.5s steps(1) 2s infinite}
+  .g2{color:var(--roxo-claro);animation:glitch2 5.5s steps(1) 2s infinite}
   .cursor{display:inline-block;width:.46em;height:.74em;margin-left:.26em;background:var(--roxo);box-shadow:0 0 30px rgba(145,70,255,.8);animation:pisca 1s steps(1) infinite}
   .principal-base{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 48px;margin-top:clamp(28px,5vh,56px);padding-top:clamp(20px,3vh,32px);border-top:1px solid #2A2A36}
   .js .principal-base{animation:sobe .9s var(--ease) 1s both}
@@ -246,12 +246,19 @@
   .avatar{width:92px;height:92px;border-radius:26px;background:var(--preto);margin-bottom:22px;fill:none;stroke:var(--branco);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:background .35s var(--ease),transform .5s var(--ease)}
   .avatar .ac{stroke:var(--roxo-claro);transition:stroke .35s var(--ease),fill .35s var(--ease)}
   .avatar .cheio{fill:var(--roxo-claro)}
+  /* o avatar se desenha ao entrar; depois só os detalhes do cargo flutuam de leve */
+  .js .avatar *{stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset 1.3s var(--ease) calc(.25s + var(--i,0)*120ms),fill-opacity .6s ease calc(1s + var(--i,0)*120ms),stroke .35s var(--ease),fill .35s var(--ease)}
+  .js .time li:not(.in) .avatar *{stroke-dashoffset:1;fill-opacity:0}
+  .avatar .ac{transform-box:fill-box;transform-origin:center;animation:flutua 3.6s ease-in-out infinite}
+  .time li:nth-child(2) .ac{animation-delay:-1.2s}
+  .time li:nth-child(3) .ac{animation-delay:-2.4s}
   .time h3{font-size:clamp(24px,2.4vw,30px)}
   .time p{margin:6px 0 24px;flex:1}
   .time .btn{font-size:16px;padding:14px 20px}
   @media (hover:hover){
     .time li:hover{border-color:var(--roxo);transform:translateY(-6px);box-shadow:0 24px 40px -24px rgba(145,70,255,.6)}
-    .time li:hover .avatar{background:var(--roxo);transform:rotate(-5deg) scale(1.05)}
+    .time li:hover .avatar{background:var(--roxo);transform:translateY(-3px) scale(1.04)}
+    .js .time li:hover .avatar :not(.cheio){animation:desenha .9s var(--ease)}
     .time li:hover .avatar .ac{stroke:var(--preto)}
     .time li:hover .avatar .cheio{fill:var(--preto)}
   }
@@ -312,9 +319,10 @@
   @keyframes corre{from{stroke-dashoffset:148}to{stroke-dashoffset:0}}
   @keyframes varre{0%{left:0;opacity:1}80%{opacity:1}100%{left:100%;opacity:0}}
   @keyframes pisca{0%,49%{opacity:1}50%,100%{opacity:0}}
-  @keyframes treme{0%,85%,100%{transform:none}86%{transform:translate(.02em,0) skewX(-7deg)}89%{transform:translate(-.025em,0) skewX(5deg)}92%{transform:translate(.01em,-.01em)}95%{transform:translate(-.01em,0) skewX(-3deg)}97%{transform:none}}
-  @keyframes glitch1{0%,85%,100%{opacity:0}86%{opacity:1;transform:translate(-.06em,0);clip-path:inset(6% 0 64% 0)}89%{opacity:1;transform:translate(.05em,0);clip-path:inset(56% 0 14% 0)}92%{opacity:1;transform:translate(-.04em,.01em);clip-path:inset(30% 0 42% 0)}95%{opacity:1;transform:translate(.07em,0);clip-path:inset(74% 0 4% 0)}97%{opacity:0}}
-  @keyframes glitch2{0%,85%,100%{opacity:0}86%{opacity:.9;transform:translate(.06em,0);clip-path:inset(48% 0 22% 0)}89%{opacity:.9;transform:translate(-.05em,0);clip-path:inset(10% 0 66% 0)}92%{opacity:.9;transform:translate(.04em,-.01em);clip-path:inset(66% 0 8% 0)}95%{opacity:.9;transform:translate(-.07em,0);clip-path:inset(22% 0 52% 0)}97%{opacity:0}}
+  @keyframes flutua{0%,100%{transform:none}50%{transform:translateY(-1.500px)}}
+  @keyframes treme{0%,90%,100%{transform:none}91%{transform:translate(.008em,0) skewX(-1.500deg)}94%{transform:translate(-.008em,0) skewX(1deg)}97%{transform:none}}
+  @keyframes glitch1{0%,90%,100%{opacity:0}91%{opacity:.85;transform:translate(-.025em,0);clip-path:inset(8% 0 62% 0)}94%{opacity:.85;transform:translate(.02em,0);clip-path:inset(56% 0 14% 0)}97%{opacity:0}}
+  @keyframes glitch2{0%,90%,100%{opacity:0}91%{opacity:.7;transform:translate(.025em,0);clip-path:inset(48% 0 22% 0)}94%{opacity:.7;transform:translate(-.02em,0);clip-path:inset(12% 0 64% 0)}97%{opacity:0}}
   @keyframes palavra{from{opacity:0;transform:translateY(.45em) rotate(3deg)}to{opacity:1;transform:none}}
   @keyframes acende{from{text-shadow:0 0 0 rgba(145,70,255,0)}to{text-shadow:0 0 60px rgba(145,70,255,.95)}}
   @keyframes giro{0%,28%{transform:rotate(0)}50%,78%{transform:rotate(180deg)}100%{transform:rotate(360deg)}}
@@ -622,7 +630,7 @@
     },30);
   }
   // ícones desenhados pelo traço
-  todos('.icone svg *').forEach(function(f){f.setAttribute('pathLength','1')});
+  todos('.icone svg *,.avatar *').forEach(function(f){f.setAttribute('pathLength','1')});
   // serviços: brilho segue o ponteiro, título decodifica ao passar o mouse
   todos('.servicos li').forEach(function(li){
     li.addEventListener('pointermove',function(e){
